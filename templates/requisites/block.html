@@ -1,0 +1,73 @@
+{% load static %}
+<div class="requisites-container">
+
+  <!-- Верхняя часть: Реквизиты и Логотип -->
+  <div class="requisites-grid">
+
+    <!-- Левая карточка: Реквизиты организации -->
+    <div class="req-card-white">
+      <h2 class="req-title">Реквизиты организации</h2>
+
+      <div class="req-item">
+        <strong>Полное наименование</strong>
+        <p>{{ ORG.full_name|default:"Демонстрационная организация" }}</p>
+      </div>
+
+      <div class="req-row">
+        <div class="req-item">
+          <strong>ОГРН</strong>
+          <p>{{ ORG.ogrn|default:"Не указан" }}</p>
+        </div>
+        <div class="req-item">
+          <strong>ИНН</strong>
+          <p>{{ ORG.inn|default:"Не указан" }}</p>
+        </div>
+        <div class="req-item">
+          <strong>КПП</strong>
+          <p>{{ ORG.kpp|default:"Не указан" }}</p>
+        </div>
+      </div>
+
+      <div class="req-item">
+        <strong>Юридический адрес</strong>
+        <p>{{ ORG.legal_address|default:"Не указан (демо)" }}</p>
+      </div>
+
+      <div class="req-item" style="margin-bottom: 0;">
+        <strong>Руководитель</strong>
+        <!-- Убрали default:"Директор", вернули имя -->
+        <p>{{ ORG.director_position }} {{ ORG.director_name }}</p>
+      </div>
+    </div>
+
+    <!-- Правая карточка: Логотип (с анимацией) -->
+    <div class="req-card-logo reveal-logo">
+      <span class="demo-brand-mark demo-brand-large" aria-label="Демо">D</span>
+    </div>
+
+  </div> <!-- ЗАКРЫВАЕТСЯ requisites-grid -->
+
+  <!-- Нижняя часть: Документы -->
+  <div class="req-documents">
+    {% for doc in DOCUMENTS %}
+      <div class="doc-item">
+        <div class="doc-info">
+          <div class="doc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A97E39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <div>
+            <h3 class="doc-title">{{ doc.title }}</h3>
+            <span class="doc-badge">PDF</span>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <a href="{{ doc.file.url }}" target="_blank" class="doc-btn">Смотреть PDF</a>
+          <a href="{{ doc.file.url }}" download class="doc-btn">Скачать PDF</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>Документы можно добавить через админку. Реальные документы заказчика исключены.</p>
+    {% endfor %}
+  </div>
+
+</div>

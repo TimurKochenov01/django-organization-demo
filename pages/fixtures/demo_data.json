@@ -1,0 +1,26 @@
+[
+  {
+    "model": "requisites.requisites",
+    "pk": 1,
+    "fields": {
+      "full_name": "Демонстрационная организация",
+      "about_text": "Пример цифрового портала для обработки обращений. Посетитель заполняет форму, прикладывает файлы, а оператор видит поступившую заявку в админке. Все данные вымышлены.",
+      "legal_address": "Тестовая улица, 1",
+      "actual_address": "Тестовая улица, 1",
+      "director_position": "Демо-роль"
+    }
+  },
+  {
+    "model": "contacts.contactinfo",
+    "pk": 1,
+    "fields": {
+      "actual_address": "Тестовая улица, 1",
+      "email": "demo@example.invalid"
+    }
+  },
+  {"model": "directions.direction", "pk": 1, "fields": {"title": "Городская среда", "description": "Тестовый раздел обращений", "order": 1, "is_active": true}},
+  {"model": "directions.direction", "pk": 2, "fields": {"title": "Обратная связь", "description": "Вопросы и предложения", "order": 2, "is_active": true}},
+  {"model": "directions.direction", "pk": 3, "fields": {"title": "Социальные проекты", "description": "Демонстрационный каталог", "order": 3, "is_active": true}},
+  {"model": "directions.direction", "pk": 4, "fields": {"title": "Консультации", "description": "Пример организации заявок", "order": 4, "is_active": true}},
+  {"model": "directions.direction", "pk": 5, "fields": {"title": "Инициативы", "description": "Приём предложений", "order": 5, "is_active": true}}
+]

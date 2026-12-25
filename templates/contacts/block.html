@@ -1,0 +1,39 @@
+<div class="contacts-container">
+  <div class="contacts-grid">
+
+    <!-- Левая часть: Контактная информация -->
+    <div class="contacts-info">
+
+      <!-- Адрес -->
+      <div class="contact-item">
+        <div class="contact-icon" style="background: #1A365D; color: #ffffff; border: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </div>
+        <div>
+          <h4>Юридический и фактический адрес</h4>
+          <p>{{ CONTACTS.actual_address|default:"Не указан (демо)" }}</p>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-item">
+        <div class="contact-icon" style="background: #A97E39; color: #ffffff; border: none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        </div>
+        <div>
+          <h4>Email</h4>
+          <p>{{ CONTACTS.email|default:"demo@example.invalid" }}</p>
+        </div>
+      </div>
+
+
+
+    </div> <!-- ЗАКРЫВАЕМ ЛЕВУЮ КОЛОНКУ -->
+
+    <!-- Правая часть: Карта -->
+    <div class="contacts-map-wrapper">
+      <div class="contacts-map-placeholder"><p>Карта отключена в демоверсии</p></div>
+    </div>
+
+  </div> <!-- ЗАКРЫВАЕМ СЕТКУ -->
+</div> <!-- ЗАКРЫВАЕМ КОНТЕЙНЕР -->

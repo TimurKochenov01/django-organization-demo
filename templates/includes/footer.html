@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 style="color: #fff; margin-bottom: 16px;">Портал обращений · Демо</h3>
+        <p>Демонстрационный проект на Django.</p>
+      </div>
+      <div>
+        <h3 style="color: #fff; margin-bottom: 16px;">Документы</h3>
+        <p><a href="{% url 'pages:privacy' %}" target="_blank">Условия демоверсии</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {% now "Y" %} Портал обращений · Демо. Портфолио.</p>
+    </div>
+  </div>
+</footer>
